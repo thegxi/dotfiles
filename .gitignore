@@ -1,0 +1,33 @@
+# ===== dotfiles: ignore everything, then whitelist what to track =====
+/*
+
+# --- top-level files ---
+!/.gitignore
+!/.zshrc
+!/.p10k.zsh
+!/.bashrc
+!/.bash_profile
+!/.gitmodules
+!/README.md
+
+# --- .claude: commit the sanitized example only; keep real settings.json + secrets out ---
+!/.claude/
+/.claude/*
+!/.claude/settings.json.example
+
+# --- .config ---
+!/.config/
+/.config/*
+!/.config/kitty/
+/.config/kitty/*
+!/.config/kitty/kitty.conf
+!/.config/niri/
+/.config/niri/*
+!/.config/niri/config.kdl
+!/.config/niri-bar/
+/.config/niri-bar/*
+!/.config/niri-bar/config.jsonc
+!/.config/niri-bar/style.css
+!/.config/wpaperd/
+/.config/wpaperd/*
+!/.config/wpaperd/config.toml

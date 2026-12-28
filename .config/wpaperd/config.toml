@@ -1,0 +1,12 @@
+[DP-1]
+path = "/home/xi/Pictures/wallpaper"
+duration = "30m"
+sorting = "ascending"
+
+[HDMI-A-1]
+path = "/home/xi/Pictures/wallpaper"
+duration = "30m"
+sorting = "ascending"
+
+[default]
+mode = "center"
