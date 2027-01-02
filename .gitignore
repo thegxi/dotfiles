@@ -18,6 +18,9 @@
 # --- .config ---
 !/.config/
 /.config/*
+!/.config/fastfetch/
+/.config/fastfetch/*
+!/.config/fastfetch/config.jsonc
 !/.config/kitty/
 /.config/kitty/*
 !/.config/kitty/kitty.conf

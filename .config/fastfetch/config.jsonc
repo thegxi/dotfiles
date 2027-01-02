@@ -1,0 +1,159 @@
+// Gruvbox Dark：与 Kitty 主题协调，使用 Maple Mono NF CN 中的 Nerd Font 图标。
+// 运行 fastfetch 即可加载；不需要额外图片、脚本或联网查询。
+// logo.color 控制 Arch 标志颜色，display.color 控制文字配色。
+// display.key.width 控制标签对齐宽度，bar.width 控制用量条长度。
+// modules 按顺序显示，break 插入空行；可删去不需要的信息模块。
+// 百分比颜色随用量变化：绿色正常、黄色偏高、红色告警。
+// wm 自动检测窗管；在非图形会话中可能不显示，这是正常现象。
+{
+  "logo": {
+    "type": "builtin",
+    "source": "arch",
+    "color": {
+      "1": "#d79921",
+      "2": "#fabd2f"
+    },
+    "padding": {
+      "top": 2,
+      "left": 1,
+      "right": 4
+    }
+  },
+  "display": {
+    "separator": "  ",
+    "key": {
+      "width": 12
+    },
+    "color": {
+      "keys": "#d5c4a1",
+      "title": "#fabd2f",
+      "output": "#ebdbb2",
+      "separator": "#665c54"
+    },
+    "size": {
+      "ndigits": 1
+    },
+    "freq": {
+      "ndigits": 1
+    },
+    "bar": {
+      "char": {
+        "elapsed": "━",
+        "total": "─"
+      },
+      "width": 8,
+      "border": {
+        "left": "",
+        "right": ""
+      }
+    },
+    "percent": {
+      "type": 3,
+      "color": {
+        "green": "#b8bb26",
+        "yellow": "#fabd2f",
+        "red": "#fb4934"
+      }
+    }
+  },
+  "modules": [
+    "break",
+    {
+      "type": "title",
+      "format": "{#1}{user-name}{#0}{#38;2;146;131;116} @ {#38;2;250;189;47}{host-name}{#0}"
+    },
+    {
+      "type": "custom",
+      "format": "{#38;2;102;92;84}────────────────────────────────────────{#0}"
+    },
+    {
+      "type": "custom",
+      "format": "{#38;2;250;189;47}  SYSTEM  /  系统{#0}"
+    },
+    {
+      "type": "os",
+      "key": "  发行版",
+      "keyColor": "#fabd2f"
+    },
+    {
+      "type": "kernel",
+      "key": "  内核",
+      "keyColor": "#fabd2f"
+    },
+    {
+      "type": "uptime",
+      "key": "󰅐  运行",
+      "keyColor": "#fabd2f"
+    },
+    {
+      "type": "packages",
+      "key": "󰏖  软件包",
+      "keyColor": "#fabd2f"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#38;2;184;187;38}  HARDWARE  /  硬件{#0}"
+    },
+    {
+      "type": "cpu",
+      "key": "  处理器",
+      "keyColor": "#b8bb26",
+      "format": "{name}"
+    },
+    {
+      "type": "gpu",
+      "key": "󰍛  显卡",
+      "keyColor": "#b8bb26",
+      "format": "{name}"
+    },
+    {
+      "type": "memory",
+      "key": "  内存",
+      "keyColor": "#b8bb26",
+      "format": "{used} / {total}  {percentage-bar} {percentage}"
+    },
+    {
+      "type": "disk",
+      "key": "󰋊  根目录",
+      "keyColor": "#b8bb26",
+      "folders": "/",
+      "format": "{size-used} / {size-total}  {size-percentage-bar} {size-percentage}"
+    },
+    {
+      "type": "display",
+      "key": "󰍹  显示器",
+      "keyColor": "#b8bb26",
+      "format": "{width}×{height} @ {refresh-rate} Hz"
+    },
+    "break",
+    {
+      "type": "custom",
+      "format": "{#38;2;131;165;152}  SESSION  /  会话{#0}"
+    },
+    {
+      "type": "wm",
+      "key": "  窗管",
+      "keyColor": "#83a598"
+    },
+    {
+      "type": "terminal",
+      "key": "  终端",
+      "keyColor": "#83a598"
+    },
+    {
+      "type": "shell",
+      "key": "  Shell",
+      "keyColor": "#83a598"
+    },
+    {
+      "type": "custom",
+      "format": "{#38;2;102;92;84}────────────────────────────────────────{#0}"
+    },
+    {
+      "type": "custom",
+      "format": "{#38;2;251;73;52}●  {#38;2;184;187;38}●  {#38;2;250;189;47}●  {#38;2;131;165;152}●  {#38;2;211;134;155}●  {#38;2;142;192;124}●  {#38;2;235;219;178}●{#0}"
+    },
+    "break"
+  ]
+}
