@@ -94,10 +94,30 @@ setopt hist_ignore_all_dups               # Ignore duplicate entries across sess
 setopt hist_save_no_dups                   # Avoid saving duplicates in history
 setopt hist_ignore_dups                   # Ignore duplicate commands
 setopt hist_find_no_dups                  # Prevent duplicates in history searches
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
+
+###############################################################################
+# 文件列表与补全配色（与 Kitty 的 Gruvbox 调色板协调）
+###############################################################################
+
+# 普通文件浅色；目录蓝色加粗；可执行文件绿色；链接青色；失效链接红色。
+# 数字为 ANSI 样式：01 加粗，9x 使用终端主题中的亮色。
+export LS_COLORS='rs=0:fi=00;37:di=01;94:ln=96:ex=92:or=01;91:mi=01;91:pi=93:so=95:bd=01;93:cd=01;93:su=01;91:sg=01;93:tw=01;94:ow=01;94:st=01;94'
+# 常见压缩包黄色，图片紫色，音视频青色。
+LS_COLORS+=':*.tar=93:*.gz=93:*.bz2=93:*.xz=93:*.zst=93:*.zip=93:*.7z=93:*.rar=93'
+LS_COLORS+=':*.png=95:*.jpg=95:*.jpeg=95:*.gif=95:*.webp=95:*.svg=95:*.mp3=96:*.flac=96:*.mp4=96:*.mkv=96:*.webm=96'
+
+# 仅在终端输出时着色；目录优先排列，管道和重定向不附带颜色控制码。
+alias ls='ls --color=auto --group-directories-first'
+alias ll='ls -lh'
+alias la='ls -A'
+alias l='ls -lah'
+
+# Tab 补全沿用相同的文件类型颜色。
+zstyle ':completion:*' list-colors "${(@s.:.)LS_COLORS}"
 
 ###############################################################################
 # dotfiles (bare git repo)
 ###############################################################################
 
-alias dotfiles='git --git-dir="$HOME/.dotfiles" --work-tree="$HOME"'
+alias dotfiles='git -C "$HOME" --git-dir="$HOME/.dotfiles" --work-tree="$HOME"'
