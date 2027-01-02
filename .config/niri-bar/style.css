@@ -1,49 +1,325 @@
-/* TERMINAL - P1 phosphor: one green, three brightnesses, a scanline rule on top. */
-
-@define-color bright #33ff66;
-@define-color normal #1fcc4c;
-@define-color dim    #3a7d3a;
-@define-color amber  #ffb000;
-@define-color crt    #050a05;
-
-* {
-	font-family: 'Maple Mono NF CN';
-	font-size: 13px;
-	font-weight: 400;
+/* Clean Base Reset */
+*,
+*:backdrop {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    text-shadow: none;
+    background-image: none;
+    font-family: "JetBrainsMono Nerd Font", "AdwaitaMono Nerd Font", monospace;
+    font-size: 13px;
+    min-height: 0;
+    min-width: 0;
 }
 
-window#niri-bar {
-	background-color: @crt;
-	color: @normal;
-	border-top: 1px solid @dim;
+label,
+label:backdrop {
+    margin: 0;
+    padding: 0;
 }
 
-#custom-prompt { padding: 0px 8px 0px 10px; color: @bright; font-weight: 700; }
-
-#workspaces button        { padding: 0px 4px; color: @dim; }
-#workspaces button.focused { color: @crt; background-color: @bright; }
-#workspaces button.urgent  { color: @crt; background-color: @amber; }
-#workspaces button:hover   { color: @bright; }
-
-#window { padding: 0px 10px; color: @normal; }
-
-#custom-load, #cpu, #memory, #temperature, #network, #pulseaudio, #backlight, #language, #battery {
-	padding: 0px 4px;
-	color: @dim;
+window.niri-bar,
+window.niri-bar.background,
+window.niri-bar:backdrop,
+.niri-bar,
+.modules-box {
+    background-color: #1e1e2e;
+    color: #cdd6f4;
 }
 
-#clock { padding: 0px 10px 0px 6px; color: @bright; }
-
-#cpu.busy, #memory.full, #battery.warning:not(.charging) { color: @amber; }
-#temperature.critical, #battery.critical:not(.charging), #network.disconnected {
-	color: @crt;
-	background-color: @amber;
+window.drag-overlay,
+window.drag-overlay.background,
+window.drag-overlay:backdrop {
+    background-color: transparent;
+    background: none;
+    box-shadow: none;
+    border: none;
 }
-#pulseaudio.muted { color: @dim; }
 
-tooltip {
-	background-color: @crt;
-	border: 1px solid @normal;
-	border-radius: 0px;
+/* Module and Taskbar button reset */
+button,
+button:backdrop,
+button:focus,
+button:focus-visible,
+button:active,
+button:checked,
+button.flat,
+button.flat:backdrop,
+button.flat:focus,
+button.flat:active,
+button.flat:checked,
+button.module-item,
+button.module-item:backdrop,
+button.app-button,
+button.app-button:backdrop,
+button.tray-item,
+button.tray-item:backdrop,
+button.tray-item:focus,
+button.tray-item:active,
+button.tray-item:checked,
+.module-item button,
+.taskbar button,
+.tray button {
+    background: transparent;
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 8px;
+    box-shadow: none;
+    text-shadow: none;
+    outline: none;
 }
-tooltip label { color: @bright; padding: 4px 6px; }
+
+/* Hover effect for interactive elements */
+button.clickable:hover,
+button.module-item.clickable:hover,
+button.tray-item:hover,
+.tray button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.taskbar button:hover,
+.taskbar button.app-button:hover {
+    background-color: rgba(88, 91, 112, 0.45);
+}
+
+/* Non-clickable modules or modules with disabled hover */
+button.non-clickable:hover,
+button.module-item.non-clickable:hover,
+button.no-hover:hover,
+.no-hover:hover {
+    background-color: transparent;
+}
+
+/* Tray Specific Styling */
+.tray {
+    margin: 0;
+}
+
+button.tray-item,
+.tray-item {
+    padding: 0;
+    margin: 2px 0;
+    border-radius: 6px;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Module Styling - Vertical Dividers */
+window.niri-bar.vertical button.module-item {
+    padding: 8px 0;
+    min-height: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+}
+
+/* Module Styling - Horizontal Dividers */
+window.niri-bar.horizontal button.module-item {
+    padding: 0 8px;
+    min-width: 30px;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+}
+
+/* Taskbar specific buttons */
+.taskbar {
+    padding: 0;
+    margin: 0;
+}
+
+.taskbar button,
+.taskbar button.app-button {
+    padding: 1px 4px;
+    margin: 0;
+    border-radius: 8px;
+    transition: none;
+}
+
+.taskbar button image,
+.taskbar button.app-button image {
+    padding: 0;
+    margin: 0;
+}
+
+.taskbar button.focused,
+.taskbar button.app-button.focused {
+    background-color: #585b70;
+    transition: none;
+}
+
+
+/* Dragged icon / ghost landing placeholder */
+.taskbar button.drag-placeholder,
+.taskbar button.is-dragging,
+.taskbar button.cross-monitor-preview {
+    opacity: 0.55;
+    background: rgba(137, 180, 250, 0.15);
+    box-shadow: inset 0 0 0 2px #89b4fa;
+}
+
+/* Collapsed source icon when dragged over another monitor */
+.taskbar button.drag-source-away {
+    opacity: 0;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* Individual Module Accent Colors */
+.module-volume {
+    color: #fab387;
+}
+
+.module-volume.muted {
+    color: #585b70;
+}
+
+.module-brightness {
+    color: #f9e2af;
+}
+
+.module-bluetooth {
+    color: #89b4fa;
+}
+
+.module-bluetooth.loading {
+    color: #f9e2af;
+}
+
+.module-bluetooth.disabled,
+.module-bluetooth.off {
+    color: #585b70;
+}
+
+.module-network {
+    color: #94e2d5;
+}
+
+.module-network.disconnected {
+    color: #f38ba8;
+}
+
+.module-memory {
+    color: #f9e2af;
+}
+
+.module-battery {
+    color: #f9e2af;
+}
+
+.module-battery.charging {
+    color: #a6e3a1;
+}
+
+.module-battery.warning:not(.charging) {
+    color: #fab387;
+}
+
+.module-battery.critical:not(.charging) {
+    color: #f38ba8;
+    animation: blink 0.5s linear infinite alternate;
+}
+
+.module-clock {
+    color: #cba6f7;
+    font-weight: bold;
+}
+
+/* Spacer Module */
+button.module-spacer,
+button.module-spacer:backdrop,
+button.module-spacer:hover,
+button.module-spacer label {
+    padding: 0;
+    margin: 0;
+    border: none;
+    background-color: transparent;
+}
+
+window.niri-bar.vertical button.module-spacer {
+    border-bottom: none;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+window.niri-bar.horizontal button.module-spacer {
+    border-right: none;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* System Tray Popup Menu Dark Mode Styling */
+popover.tray-menu > contents,
+popover.tray-menu contents,
+.tray-menu {
+    background-color: #313244;
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    padding: 3px 2px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+popover.tray-menu,
+popover.tray-menu.background,
+popover.tray-menu:backdrop {
+    background: transparent;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tray-menu-item {
+    background-color: transparent;
+    color: #cdd6f4;
+    border-radius: 4px;
+    padding: 3px 8px;
+    margin: 1px 2px;
+    min-height: 0;
+    min-width: 0;
+    transition: background 0.1s ease-in-out;
+}
+
+.tray-menu-item label {
+    color: #cdd6f4;
+    font-size: 11px;
+    margin: 0;
+    padding: 0;
+}
+
+.tray-menu-item:hover,
+.tray-menu-item:selected {
+    background-color: #45475a;
+    color: #89b4fa;
+}
+
+.tray-menu-item:hover label,
+.tray-menu-item:selected label {
+    color: #ffffff;
+    font-weight: 500;
+}
+
+.tray-menu-item:disabled,
+.tray-menu-item:disabled label {
+    color: #585b70;
+}
+
+.tray-menu separator,
+.tray-menu separator.horizontal,
+.tray-menu-separator {
+    background-color: #45475a;
+    min-height: 1px;
+    margin: 2px 4px;
+    padding: 0;
+}
+
+@keyframes blink {
+    to {
+        color: #ffffff;
+    }
+}
