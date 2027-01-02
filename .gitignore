@@ -28,6 +28,7 @@
 /.config/niri-bar/*
 !/.config/niri-bar/config.jsonc
 !/.config/niri-bar/style.css
+!/.config/niri-bar/bluetooth-menu.py
 !/.config/wpaperd/
 /.config/wpaperd/*
 !/.config/wpaperd/config.toml

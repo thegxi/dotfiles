@@ -41,9 +41,9 @@ max_volume = 150 # Allows up to 150% volume boost
 muted = "\nM"
 
 [bluetooth]
-# on_click_left = "" # Defaults to smart toggle (turns on when off, turns off when on)
-# on_click_right = ""
-# on_click_middle = "blueman-manager"
+# 左键：选择已配对设备连接 / 断开；右键：切换蓝牙总开关
+on_click_left = "python3 /home/xi/.config/niri-bar/bluetooth-menu.py"
+on_click_right = "python3 /home/xi/.config/niri-bar/bluetooth-menu.py --toggle"
 
 [bluetooth.modes]
 connected = "󰂱\nOn"
