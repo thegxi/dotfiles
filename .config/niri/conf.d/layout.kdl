@@ -1,0 +1,59 @@
+// 平铺布局与外观；尺寸默认使用逻辑像素。
+// 例如缩放 1.5 时，间距 8 对应 12 个物理像素。
+layout {
+    // 窗口间距。
+    gaps 8
+
+    // 切换焦点时不强制居中；可选 "always" 或 "on-overflow"。
+    center-focused-column "never"
+
+    // Mod+R 在约 1/3、1/2、2/3 屏宽间循环；固定宽度示例见下方。
+    preset-column-widths {
+        // fixed 960
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+
+    // 新窗口默认占用半屏宽度。
+    default-column-width { proportion 0.5; }
+
+    // 焦点环：活动显示器浅蓝色，其他显示器灰色。
+    focus-ring {
+        width 4
+
+        active-color "#7fc8ff"
+
+        inactive-color "#505050"
+    }
+
+    // 常驻边框当前关闭；启用时可考虑关闭焦点环以避免重复。
+    border {
+        off
+
+        width 4
+        active-color "#ffc87f"
+        inactive-color "#505050"
+
+        urgent-color "#9b0000"
+    }
+
+    // 阴影参数已保留；取消节点内 on 的注释即可启用。
+    shadow {
+        // on
+
+        softness 30
+
+        spread 5
+
+        offset x=0 y=5
+
+        color "#0007"
+    }
+
+    // 屏幕边缘预留空间，类似额外的外边距。
+    struts {
+        // 示例：顶部额外预留 32 逻辑像素。
+        // top 32
+    }
+}

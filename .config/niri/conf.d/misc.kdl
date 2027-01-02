@@ -1,0 +1,10 @@
+// 通用设置：启动时的快捷键提示和截图保存路径。
+// 默认显示启动快捷键提示；取消内部示例注释可关闭。
+hotkey-overlay {
+    // skip-at-startup
+}
+
+// ~ 表示用户主目录，%Y-%m-%d 等占位符会替换成截图时间。
+// 示例：screenshot-path "~/Pictures/%Y%m%d-%H%M%S.png"
+// 如需禁止自动保存截图，可改为 screenshot-path null。
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"

@@ -1,0 +1,33 @@
+// 输入设备：键盘、触摸板、鼠标和指点杆。
+// 示例行均以 // 注释，按需取消注释后生效。
+input {
+    keyboard {
+        // 键盘布局留空时从系统 locale1 获取设置。
+        xkb {
+            // 示例：美式与中文布局，Super+Space 切换。
+            // layout "us,cn"
+            // options "grp:win_space_toggle"
+        }
+
+        // 启动时开启数字小键盘。
+        numlock
+    }
+
+    // 触摸板：启用轻触点击和自然滚动。
+    touchpad {
+        tap
+        natural-scroll
+    }
+
+    // 鼠标配置，未设置项采用默认行为。
+    mouse {
+        // 示例：提高指针加速度。
+        // accel-speed 0.2
+    }
+
+    // 指点杆配置，未设置项采用默认行为。
+    trackpoint {
+        // 示例：开启自然滚动。
+        // natural-scroll
+    }
+}

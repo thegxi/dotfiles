@@ -24,6 +24,9 @@
 !/.config/niri/
 /.config/niri/*
 !/.config/niri/config.kdl
+!/.config/niri/conf.d/
+/.config/niri/conf.d/*
+!/.config/niri/conf.d/*.kdl
 !/.config/niri-bar/
 /.config/niri-bar/*
 !/.config/niri-bar/config.jsonc

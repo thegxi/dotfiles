@@ -1,0 +1,29 @@
+// 窗口规则：按应用标识和窗口标题匹配。
+// 使用 niri msg pick-window 查询窗口信息。
+// /- 会禁用紧随其后的整个节点，下方两个示例规则保持禁用。
+window-rule {
+    // 精确匹配 WezTerm，空的默认列宽用于兼容其初始尺寸行为。
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+window-rule {
+    // 匹配原生和 Flatpak Firefox 的画中画窗口，默认以悬浮方式打开。
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+/-window-rule {
+    // 禁用示例：让两个密码管理器在截图和录屏中隐藏。
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+
+    // 若只需录屏隐藏，可改为 block-out-from "screencast"。
+    block-out-from "screen-capture"
+}
+
+/-window-rule {
+    // 禁用示例：所有窗口设置 12 像素圆角并裁剪内容。
+    geometry-corner-radius 12
+    clip-to-geometry true
+}

@@ -1,0 +1,23 @@
+// 显示器：运行 niri msg outputs 查看接口名称和可用模式。
+// mode 设置分辨率与刷新率，scale 设置缩放，position 使用逻辑像素。
+// 主屏：4K、约 120 Hz、150% 缩放，逻辑尺寸为 2560×1440。
+output "DP-1" {
+    mode "3840x2160@119.880"
+
+    scale 1.5
+
+    transform "normal"
+
+    position x=0 y=0
+}
+
+// 副屏：1080p、60 Hz、100% 缩放，位于主屏右侧并顶端对齐。
+output "HDMI-A-1" {
+    mode "1920x1080@60.000"
+
+    scale 1.0
+
+    transform "normal"
+
+    position x=2560 y=0
+}
