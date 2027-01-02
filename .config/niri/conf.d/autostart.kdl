@@ -1,5 +1,6 @@
 // 会话启动程序：每条指令启动一个程序，参数需分别使用引号包裹。
 // 启动项只在会话启动时运行，修改配置不会再次启动它们。
+
 // 状态栏：保留当前配置使用的绝对路径。
 spawn-at-startup "/home/xi/.cargo/bin/niri-bar"
 
@@ -10,4 +11,4 @@ spawn-at-startup "wpaperd" "-d"
 spawn-at-startup "fcitx5" "-d"
 
 // 图形化权限认证代理。
-spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "/usr/lib/mate-polkit/polkit-mate-authentication-agent-1"

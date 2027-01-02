@@ -16,10 +16,7 @@ include "conf.d/output.kdl"
 include "conf.d/layout.kdl"
 
 // 会话启动程序。
-include "conf.d/startup.kdl"
-
-// 通用设置与截图。
-include "conf.d/misc.kdl"
+include "conf.d/autostart.kdl"
 
 // 动画。
 include "conf.d/animations.kdl"

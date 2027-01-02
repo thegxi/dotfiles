@@ -2,7 +2,7 @@
 // 例如缩放 1.5 时，间距 8 对应 12 个物理像素。
 layout {
     // 窗口间距。
-    gaps 8
+    gaps 5
 
     // 切换焦点时不强制居中；可选 "always" 或 "on-overflow"。
     center-focused-column "never"
@@ -31,7 +31,7 @@ layout {
     border {
         off
 
-        width 4
+        width 1
         active-color "#ffc87f"
         inactive-color "#505050"
 
@@ -42,9 +42,9 @@ layout {
     shadow {
         // on
 
-        softness 30
+        softness 20
 
-        spread 5
+        spread 10
 
         offset x=0 y=5
 
@@ -55,5 +55,14 @@ layout {
     struts {
         // 示例：顶部额外预留 32 逻辑像素。
         // top 32
+        left -2
+        right -2
+        top -2
+        bottom -2
     }
+}
+blur {
+  passes 3
+  offset 7.0
+  noise 0.01
 }

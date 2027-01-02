@@ -30,4 +30,10 @@ input {
         // 示例：开启自然滚动。
         // natural-scroll
     }
+
+    // 鼠标在新窗口获得焦点时跳到其中心
+    warp-mouse-to-focus
+
+    // 鼠标移动进入窗口时自动聚焦
+    focus-follows-mouse
 }

@@ -2,13 +2,17 @@
 // Mod 在独立会话中为 Super，在嵌套窗口中为 Alt。
 // 动作也可通过 niri msg action 执行，例如 niri msg action close-window。
 binds {
-    // Super+? 显示快捷键说明。
-    Mod+Shift+Slash { show-hotkey-overlay; }
+    // 显示快捷键说明。
+    Mod+Shift+Slash hotkey-overlay-title="显示快捷键说明" { show-hotkey-overlay; }
 
     // 启动终端、应用启动器和锁屏。
-    Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    Mod+D hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+T hotkey-overlay-title="打开终端(kitty)" { spawn "kitty"; }
+    Mod+Return hotkey-overlay-title="打开终端(kitty)" { spawn "kitty"; }
+    Mod+Shift+Return hotkey-overlay-title="浮动终端" { spawn-sh "kitty --class kitty-float"; }
+    Alt+Space hotkey-overlay-title="应用启动器" { spawn "fuzzel"; }
+    Mod+Z hotkey-overlay-title="任务管理器" { spawn-sh "missioncenter"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Alt+Ctrl+S hotkey-overlay-title="截屏标注" { spawn-sh "mark-shot"; }
 
     // 切换屏幕阅读器；组合命令使用 spawn-sh。
     Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
@@ -30,10 +34,10 @@ binds {
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
 
     // 切换工作区总览；repeat=false 禁止长按重复触发。
-    Mod+O repeat=false { toggle-overview; }
+    Mod+O repeat=false hotkey-overlay-title="概览视图" { toggle-overview; }
 
     // 关闭窗口。
-    Mod+Q repeat=false { close-window; }
+    Mod+Q repeat=false hotkey-overlay-title="关闭窗口" { close-window; }
 
     // 方向键或 H/J/K/L 切换焦点，左右为列、上下为列内窗口。
     Mod+Left  { focus-column-left; }
@@ -135,61 +139,59 @@ binds {
     Mod+Ctrl+9 { move-column-to-workspace 9; }
 
     // 将窗口并入相邻列，或从当前列拆出。
-    Mod+BracketLeft  { consume-or-expel-window-left; }
-    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+BracketLeft hotkey-overlay-title="吞入/吐出窗口(左)" { consume-or-expel-window-left; }
+    Mod+BracketRight hotkey-overlay-title="吞入/吐出窗口(右)" { consume-or-expel-window-right; }
 
     // 逗号吸收右侧窗口，句号将列底部窗口拆出。
-    Mod+Comma  { consume-window-into-column; }
-    Mod+Period { expel-window-from-column; }
+    Mod+Comma hotkey-overlay-title="吞入窗口至列" { consume-window-into-column; }
+    Mod+Period hotkey-overlay-title="从列中吐出窗口" { expel-window-from-column; }
 
     // 切换预设列宽；Shift 反向切换，Ctrl+Shift 切换预设高度。
-    Mod+R { switch-preset-column-width; }
-    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+R hotkey-overlay-title="切换窗口预设宽度" { switch-preset-column-width; }
+    Mod+Shift+R hotkey-overlay-title="切换窗口预设宽度" { switch-preset-column-width-back; }
 
-    Mod+Ctrl+Shift+R { switch-preset-window-height; }
-    Mod+Ctrl+R { reset-window-height; }
+    Mod+Ctrl+Shift+R hotkey-overlay-title="切换窗口预设高度" { switch-preset-window-height; }
+    Mod+Ctrl+R hotkey-overlay-title="切换窗口预设高度" { reset-window-height; }
 
     // 最大化列；Shift+F 窗口全屏。
-    Mod+F { maximize-column; }
-    Mod+Shift+F { fullscreen-window; }
+    Mod+F hotkey-overlay-title="最大化列" { maximize-column; }
+    Mod+Shift+F hotkey-overlay-title="全屏窗口" { fullscreen-window; }
 
     // 将窗口最大化至屏幕边缘。
     Mod+M { maximize-window-to-edges; }
 
     // 使用剩余可用宽度扩展列。
-    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+Ctrl+F hotkey-overlay-title="扩展到可用宽度" { expand-column-to-available-width; }
 
     // 居中当前列；加 Ctrl 居中全部可见列。
-    Mod+C { center-column; }
-
-    Mod+Ctrl+C { center-visible-columns; }
+    Mod+A hotkey-overlay-title="居中列" { center-column; }
+    Mod+Ctrl+C hotkey-overlay-title="居中可见列" { center-visible-columns; }
 
     // 列宽每次增减 10%；加 Shift 调整窗口高度。
-    Mod+Minus { set-column-width "-10%"; }
-    Mod+Equal { set-column-width "+10%"; }
-
-    Mod+Shift+Minus { set-window-height "-10%"; }
-    Mod+Shift+Equal { set-window-height "+10%"; }
+    Mod+Minus hotkey-overlay-title="列宽度 -10%" { set-column-width "-10%"; }
+    Mod+Equal hotkey-overlay-title="列宽度 +10%" { set-column-width "+10%"; }
+    Mod+Shift+Minus hotkey-overlay-title="窗口高度 +10%" { set-window-height "-10%"; }
+    Mod+Shift+Equal hotkey-overlay-title="窗口高度 +10%" { set-window-height "+10%"; }
 
     // 切换悬浮状态；加 Shift 在悬浮与平铺窗口间切换焦点。
-    Mod+V       { toggle-window-floating; }
-    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+V       hotkey-overlay-title="浮动/平铺切换" { toggle-window-floating; }
+    Mod+Shift+V hotkey-overlay-title="焦点在浮动/平铺切换" { switch-focus-between-floating-and-tiling; }
 
     // 切换当前列的标签页显示模式。
-    Mod+W { toggle-column-tabbed-display; }
+    Mod+W hotkey-overlay-title="切换标签显示" { toggle-column-tabbed-display; }
 
     // 截图：交互选区、整屏、当前窗口。
     Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
-    Alt+Print { screenshot-window; }
+    Ctrl+Print hotkey-overlay-title="截取当前屏幕" { screenshot-screen; }
+    Alt+Print hotkey-overlay-title="截取当前窗口" { screenshot-window; }
 
     // 切换快捷键抑制状态，方便从远程桌面等应用中恢复控制。
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
     // 退出会话，会显示确认对话框。
-    Mod+Shift+E { quit; }
-    Ctrl+Alt+Delete { quit; }
+    Mod+Shift+E hotkey-overlay-title="退回 niri" { quit; }
+    Ctrl+Alt+Delete hotkey-overlay-title="退回 niri" { quit; }
 
     // 关闭显示器；移动鼠标或按键可唤醒。
-    Mod+Shift+P { power-off-monitors; }
+    Mod+Shift+P hotkey-overlay-title="关闭显示器" { power-off-monitors; }
 }

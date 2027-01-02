@@ -1,8 +1,49 @@
-// 动画设置：当前保留默认动画效果。
+// 动画配置
+// Animation configuration
 animations {
-    // 示例：关闭全部动画。
-    // off
+    // 全局动画速度，数值越大越慢
+    slowdown 0.9
 
-    // 示例：3.0 表示放慢至三倍时长，小于 1 会加速。
-    // slowdown 3.0
+    workspace-switch {
+        spring damping-ratio=0.82 stiffness=523 epsilon=0.0001
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=0.86 stiffness=423 epsilon=0.0001
+    }
+
+    window-open {
+        duration-ms 500
+        curve "cubic-bezier" 0.05 0.9 0.1 1.05
+    }
+
+    window-close {
+        duration-ms 150
+        curve "ease-out-quad"
+    }
+
+    window-movement {
+        spring damping-ratio=0.8 stiffness=400 epsilon=0.0001
+    }
+
+    window-resize {
+        spring damping-ratio=0.8 stiffness=400 epsilon=0.0001
+    }
+
+    config-notification-open-close {
+        spring damping-ratio=0.6 stiffness=1000 epsilon=0.001
+    }
+
+    exit-confirmation-open-close {
+        spring damping-ratio=0.6 stiffness=500 epsilon=0.01
+    }
+
+    screenshot-ui-open {
+        duration-ms 200
+        curve "ease-out-quad"
+    }
+
+    overview-open-close {
+        spring damping-ratio=0.8 stiffness=400 epsilon=0.0001
+    }
 }

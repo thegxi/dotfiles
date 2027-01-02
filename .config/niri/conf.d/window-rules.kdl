@@ -1,15 +1,175 @@
 // 窗口规则：按应用标识和窗口标题匹配。
 // 使用 niri msg pick-window 查询窗口信息。
 // /- 会禁用紧随其后的整个节点，下方两个示例规则保持禁用。
+
+layer-rule {
+    // 匹配常见的壁纸工具，确保其中有一个是你正在用的
+    match namespace="^swaybg$"
+    match namespace="^swww-daemon$"
+    match namespace="^awww-daemon$"
+    match namespace="^wbg$"
+    match namespace="^hyprpaper$"
+
+    // 核心指令：将它们放入全局背景层，不随工作区缩放
+    place-within-backdrop true
+}
+
+layer-rule {
+    match namespace="^niri-bar$"
+
+    opacity 0.92
+
+    background-effect {
+        xray true
+        blur true
+        noise 0.02
+        saturation 1.5
+    }
+}
+
+// --- 全局窗口规则 ---
 window-rule {
-    // 精确匹配 WezTerm，空的默认列宽用于兼容其初始尺寸行为。
-    match app-id=r#"^org\.wezfurlong\.wezterm$"#
-    default-column-width {}
+    clip-to-geometry true
+    opacity 1.0
+    draw-border-with-background false
+
+    background-effect {
+        xray false
+        blur true
+        noise 0.02
+        saturation 1.5
+    }
 }
 
 window-rule {
-    // 匹配原生和 Flatpak Firefox 的画中画窗口，默认以悬浮方式打开。
+    geometry-corner-radius 2
+    clip-to-geometry false
+}
+
+// --- Fcitx5 输入法窗口 ---
+window-rule {
+    match app-id="fcitx"
+    match app-id="org.fcitx.Fcitx5"
+    match title="Fcitx5 Input Window"
+
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+    shadow {
+        off
+    }
+    open-floating false
+}
+
+// --- 浮动窗口规则 ---
+window-rule {
+    match app-id="(?i)copyq"
+    open-floating true
+    min-width 800
+    max-width 800
+    min-height 600
+    max-height 600
+}
+
+window-rule {
+    match app-id="(?i)clash-verge"
+    open-floating true
+}
+
+window-rule {
+    // match app-id="(?i)kitty-float"
+    match app-id="(?i)terminal-float"
+    open-floating true
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 1000; }
+}
+
+// --- Firefox 画中画 ---
+window-rule {
     match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+// --- 通用浮动窗口 ---
+window-rule {
+    match app-id="nm-connection-editor"
+    match app-id="steam" title="Friends List"
+    match app-id="blueberry.py" title="蓝牙"
+    match app-id="flameshot"
+    match app-id="com.github.hluk.copyq"
+    match app-id="be.alexandervanhee.gradia"
+    match app-id="org.pulseaudio.pavucontrol" title="音量控制"
+    match app-id="org.fcitx.fcitx5-config-qt"
+    match app-id="org.gnome.clocks" title="时钟"
+    match app-id="org.gnome.FileRoller"
+    match app-id="thunar" title="文件操作进度"
+    match app-id="waypaper"
+    match app-id="markpix"
+    match app-id="imv"
+    match app-id="mpv"
+    match app-id="clipse-gui"
+    match app-id="snemc.local.qt-notes"
+    match app-id="qt-notes"
+    match app-id="img-viewer"
+    match app-id="pot"
+    match app-id="mihomo-zashboard-nativefier-5a68a2"
+    match app-id="brave-127.0.0.1__ui_zashboard_-Default"
+    match app-id="image-viewer"
+    match app-id="yad"
+    match app-id="rnote"
+    match app-id="com.snemc.sticky-notes"
+    match app-id="mark-shot"
+    match app-id="Antigravity_tools"
+    match title="图片查看器"
+    match app-id="qt-app-launcher"
+    match app-id="qt-app-launcher-qml"
+    match title="群聊的聊天记录"
+    match title="视觉模型处理"
+    match title="画中画"
+    match title="重命名"
+    match title="聊天记录"
+    match title="日历"
+    match title="图片和视频"
+    match title="视频播放器"
+    match title="yad"
+      // 1. 匹配 app-id 为 "QQ"
+    // 2. 匹配标题以 "群公告" 开头 (使用 ^ 符号表示正则的开头匹配)
+    match app-id="QQ" title="^群公告"
+    // 强制开启浮动模式
+    // niri 默认会将新打开的浮动窗口居中显示
+    open-floating true
+}
+
+// --- 禁止自动聚焦 ---
+window-rule {
+    match app-id="fcitx"
+    match app-id="wechat"
+    match title="QQ"
+    open-focused false
+}
+
+// --- 全屏窗口 ---
+window-rule {
+    match title="gsr ui"
+    match app-id="waydroid"
+    open-fullscreen true
+    open-floating true
+    focus-ring {
+        off
+    }
+    shadow {
+        off
+    }
+}
+
+// --- 右上角浮动窗口 ---
+window-rule {
+    match app-id="blueman-manager" title="蓝牙设备"
+    match app-id="org.pulseaudio.pavucontrol" title="音量控制"
+    default-floating-position x=0 y=0 relative-to="top-right"
     open-floating true
 }
 

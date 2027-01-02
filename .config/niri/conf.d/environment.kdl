@@ -1,9 +1,19 @@
 // 子进程环境变量：原配置没有覆盖项，以下仅为示例，保持注释时不会生效。
 // 需要时取消整个 environment 节点及其内部设置的注释。
 // 不要在会提交到 dotfiles 的文件中填写令牌或密码。
-// environment {
-//     // 例如让支持此变量的 Qt 应用优先使用 Wayland，必要时回退至 X11。
-//     QT_QPA_PLATFORM "wayland;xcb"
-//     // null 会从子进程环境中移除指定变量。
-//     EXAMPLE_VARIABLE null
-// }
+environment {
+  // --- 主题相关 ---
+  XDG_MENU_PREFIX "arch-"
+  QT_QPA_PLATFORMTHEME "qt6ct"
+  XCURSOR_THEME "phinger-cursors-light"
+  THEME_CURSOR "phinger-cursors-light"
+  THEME_CURSOR_SIZE "24"
+
+  // --- 输入法配置 (Fcitx5) ---
+  XMODIFIERS "@im=fcitx"
+  QT_IM_MODULE "fcitx"
+  QT_IM_MODULES "wayland;fcitx"
+  GTK_IM_MODULE null
+  SDL_IM_MODULE null
+  GLFW_IM_MODULE null
+}
