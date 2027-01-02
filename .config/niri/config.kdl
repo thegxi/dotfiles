@@ -15,6 +15,9 @@ include "conf.d/output.kdl"
 // 平铺布局与外观。
 include "conf.d/layout.kdl"
 
+// 光标、窗口装饰、截图路径和启动快捷键提示。
+include "conf.d/appearance.kdl"
+
 // 会话启动程序。
 include "conf.d/autostart.kdl"
 
